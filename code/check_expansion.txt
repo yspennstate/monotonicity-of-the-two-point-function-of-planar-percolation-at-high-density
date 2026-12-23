@@ -1,0 +1,13 @@
+N_1 = 8  formula 8
+N_2 = 14  formula 14
+N_3 = 22  formula 22
+N_4 = 32  formula 32
+N_5 = 44  formula 44
+n = 1  box 8x9  mod q^9
+  free  [1, 0, 0, 0, -2, 0, -6, 7, -28]
+  wired [1, 0, 0, 0, -2, 0, -6, 7, -28]
+n = 2  box 9x9  mod q^9
+  free  [1, 0, 0, 0, -2, 0, -8, 8, -41]
+  wired [1, 0, 0, 0, -2, 0, -8, 8, -41]
+tau_1 - tau_2 = [0, 0, 0, 0, 0, 0, 2, -1, 13]
+all checks passed

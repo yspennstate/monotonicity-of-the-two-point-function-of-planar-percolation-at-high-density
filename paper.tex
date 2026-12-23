@@ -1,0 +1,813 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\setlength{\emergencystretch}{1.6em}
+\hypersetup{pdftitle={Monotonicity of the two-point function of planar percolation at high density},
+  pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{section}{Section}{Sections}
+\crefname{table}{Table}{Tables}
+\crefname{figure}{Figure}{Figures}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\conn}{\leftrightarrow}
+\newcommand{\nconn}{\not\leftrightarrow}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\wh}{\widehat}
+
+\title{Monotonicity of the two-point function of planar percolation at high density}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 23, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For Bernoulli bond percolation on $\mathbb Z^2$ let $\tau_n(p)$ be the probability that $(0,0)$ and $(n,0)$ are connected. A question of van den Berg, published by de Lima, Procacci and Sanchis, asks whether $\tau_n(p)$ decreases in $n$ for every $p$. We prove that $\tau_n(p)>\tau_{n+1}(p)$ for all $n\ge1$ when $1-10^{-8}\le p<1$. For smaller $p$ we give an explicit condition on $n$ and $p$; it covers the first $180$ inequalities when $0.99\le p<1$. For fixed $n$ and $q=1-p\to0$ we show that $\tau_n-\tau_{n+1}=2q^{2n+4}-nq^{2n+5}+(2n^2+5n+6)q^{2n+6}+O_n(q^{2n+7})$. The proofs use an identity for $\tau_n-\theta^2$ in terms of finite clusters, where $\theta$ is the percolation probability, and a map that removes one column of the lattice. We also show that for every $p\in(0,1)$ there are infinitely many $m$ for which $(m,m)$ is more likely to be connected to the origin than $(2m-1,0)$, which is closer in graph distance.
+\end{abstract}
+
+\noindent\emph{2020 Mathematics Subject Classification.} 60K35, 82B43.
+
+\noindent\emph{Keywords.} Bernoulli percolation, two-point function, connectivity, monotonicity, planar duality.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+\leavevmode\phantomsection\label{nt:pq}%
+In Bernoulli bond percolation on $\ZZ^2$ each nearest neighbour edge is open with probability $p$ and closed with probability $q=1-p$, independently. \leavevmode\phantomsection\label{nt:law}%
+We write $\PP$ or $\PP_p$ for the law, \leavevmode\phantomsection\label{nt:conn}%
+$x\conn y$ if $x$ and $y$ are joined by an open path, and $x\conn\infty$ if the open cluster of $x$ is infinite. \leavevmode\phantomsection\label{nt:e}%
+Let $e=(1,0)$, \leavevmode\phantomsection\label{nt:theta}%
+let $\theta=\theta(p)=\PP(0\conn\infty)$, and let
+\leavevmode\phantomsection\label{nt:tau}%
+\[
+ \tau_n=\tau_n(p)=\PP(0\conn ne),\qquad T_n=T_n(p)=\PP(0\conn ne,\ 0\nconn\infty).
+\]
+One expects that points farther along the axis are harder to reach, but no proof is known that $\tau_n$ is decreasing in $n$ for every $p$. De Lima, Procacci and Sanchis~\cite{dLPS} learned the question from J.\ van den Berg. Related questions go back to Hammersley and Welsh~\cite{HW} for first-passage percolation, where van den Berg~\cite{vdB} found a counterexample on a half-plane.
+
+The following is known. By \cite[Theorem 1]{dLPS} there are $0<p'\le p''<1$, not explicit, such that $\tau_n>\tau_{n+1}$ for all $n$ if $p<p'$, and $T_n>T_{n+1}$ for all $n$ if $p>p''$. That proof combines Ornstein--Zernike asymptotics for large $n$, such as those in~\cite{CIL}, with a comparison for small $n$. For $p$ near $1$ it treats only the truncated function $T_n$. The full function $\tau_n$ tends to $\theta^2>0$, and one needs control of the difference $\tau_n-\theta^2$. The truncated function at high density was studied before. Chayes, Chayes, Grimmett, Kesten and Schonmann~\cite{CCGKS} showed that in two dimensions, for $p>\frac12$, it decays exponentially at twice the rate of the two-point function at density $1-p$. Couto, de Lima and Sanchis~\cite{CdLS} bounded it from above and below near $p=1$ by counting contours, in a model in which horizontal and vertical edges may have different densities, and~\cite{dLPS} uses their bounds in two dimensions. For all $p$ only the inequalities $\tau_1>\tau_2>\tau_3$ are known~\cite{Shm}. K\"onig and Richthammer proved monotonicity statements on layered graphs~\cite{KR1} and, for all $p$ and all large $n$, on the cylinders $C_k\times\ZZ$~\cite{KR2}. For the Ising model the corresponding monotonicity follows from the inequalities of Messager and Miracle-Sol\'e~\cite{MMS}. We do not know of an analogue of their reflection argument for percolation. The bunkbed conjecture is a related comparison. It is false in general~\cite{GPZ}, and on each finite graph it holds when $p$ is close enough to $1$~\cite{HKN}. Conditional correlation inequalities for percolation clusters can be found in~\cite{BHK}.
+
+\subsection{Results}
+\begin{theorem}\label{thm:all}
+If $0<q\le10^{-8}$, then $\tau_n>\tau_{n+1}$ and $T_n>T_{n+1}$ for every $n\ge1$. Moreover,
+\begin{equation}\label{eq:rate}
+ \tau_{n+1}-\theta^2\le 52\,q^2\,(\tau_n-\theta^2)\qquad\text{for all }n\ge10^6 .
+\end{equation}
+\end{theorem}
+
+So when closed edges are rare, each step along the axis lowers the probability of a connection to the origin, at every distance. The value $10^{-8}$ comes from a simple count of closed dual components in \cref{lem:long} and is not optimal. For larger $q$ we have the following explicit condition. \leavevmode\phantomsection\label{nt:rK}%
+For $0<q<1/4$ let
+\begin{equation}\label{eq:rK}
+ r=\frac{4q}{(1+\sqrt{1-4q})^2},\qquad K=\sum_{m\ge0}\binom{2m}{m}^2q^{2m},\qquad
+ \theta_-=\max\Big\{0,\,1-\frac{q^2K^2r^2}{(1-r^2)^2}\Big\}.
+\end{equation}
+The number $r$ is the solution in $(0,1)$ of $r+r^{-1}=q^{-1}-2$.
+
+\begin{theorem}\label{thm:finite}
+Let $0<q<1/4$ and $n\ge1$. \leavevmode\phantomsection\label{nt:R}%
+If
+\begin{equation}\label{eq:R}
+ R_n(q):=\frac{2q^2K^2}{(1+\theta_-)(1-r^2)^2}\,\Big(\frac rq\Big)^{2n+4}(1-q)^{-n}<1,
+\end{equation}
+then $\tau_n>\tau_{n+1}$ and $T_n>T_{n+1}$. The function $R_n(q)$ is increasing in $n$ and in $q$, so the inequalities then hold for all smaller $n$ and $q$ as well.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$q\le$ & $0.1$ & $0.05$ & $0.02$ & $0.01$ & $10^{-3}$ & $10^{-4}$ & $10^{-5}$ & $10^{-6}$\\
+$n\le$ & $6$ & $20$ & $74$ & $180$ & $2750$ & $36800$ & $460000$ & $5.5\cdot10^6$\\
+\bottomrule
+\end{tabular}
+\caption{Ranges in which \cref{thm:finite} gives $\tau_n>\tau_{n+1}$ and $T_n>T_{n+1}$. The values of $n$ are rounded down. As $q\to0$ the range is $n\le(\frac25+o(1))\,q^{-1}\log(1/q)$.}\label{tab:range}
+\end{table}
+
+For fixed $n$ the difference has an expansion in $q$.
+
+\begin{theorem}\label{thm:exp}
+For each fixed $n\ge1$, as $q\to0$,
+\begin{equation}\label{eq:exp}
+ \tau_n-\tau_{n+1}=2q^{2n+4}-n\,q^{2n+5}+(2n^2+5n+6)\,q^{2n+6}+O_n(q^{2n+7}).
+\end{equation}
+\end{theorem}
+
+For $n=1,2,3$ the third coefficient is $13$, $24$, $39$, in agreement with the expansions in~\cite{Shm}.
+
+The last result concerns comparisons between different directions. Campos and de Lima~\cite{CdL} say that a transitive graph has the monotonic property at $p$ if a vertex at smaller graph distance from the origin is always at least as likely to be connected to it. They constructed transitive graphs without this property and noted that the case of $\ZZ^d$, $d\ge2$, is open. On $\ZZ^2$ the property fails at $p=1/10$, where $(3,3)$ is more likely to be connected to $0$ than $(5,0)$, and at every $p<1/2$; see~\cite{Shm}. The next theorem adds the critical and the supercritical case.
+
+\begin{theorem}\label{thm:rev}
+\leavevmode\phantomsection\label{nt:m-rev}%
+For every $p\in(0,1)$ there are infinitely many $m$ with
+\[
+ \PP_p\big(0\conn(2m-1,0)\big)<\PP_p\big(0\conn(m,m)\big).
+\]
+Hence $\ZZ^2$ does not have the monotonic property at any $p\in(0,1)$. \leavevmode\phantomsection\label{nt:L}%
+If $p\ne1/2$, there is an $L=L(p)$ such that the inequality holds for all large multiples $m$ of $L$.
+\end{theorem}
+
+The proofs of \cref{thm:all,thm:finite,thm:exp} are self-contained up to standard facts: the Harris inequality~\cite{Har} and the van den Berg--Kesten (BK) inequality~\cite{BK}, uniqueness of the infinite cluster, and planar duality. \cref{thm:rev} uses the strict convexity of the unit ball of the inverse correlation length, proved by Campanino and Ioffe~\cite{CI} and by Campanino, Ioffe and Velenik~\cite{CIV}, for $p\ne1/2$, and the rotational invariance of critical correlations, proved by Duminil-Copin, Kozlowski, Krachun, Manolescu and Oulamara~\cite{DKKMO}, for $p=1/2$.
+
+\subsection{Idea of the proof}
+\leavevmode\phantomsection\label{nt:H}%
+Let $H_n=\tau_n-\theta^2$. In \cref{sec:id} we show that
+\[
+ H_n=(1+\theta)T_n+Q_n ,
+\]
+where $Q_n\ge0$ is an average over pairs of distinct finite clusters of $0$ and $ne$ that are adjacent. Both terms force a closed dual circuit around $0$ and $ne$. This gives $H_n\ge(1+\theta)p^nq^{2n+4}$, and $H_{n+1}$ is at most twice the probability of a circuit around $0$ and $(n+1)e$. Such a circuit contains two disjoint paths of length at least $n+2$ and two further edges. A random walk computation bounds its probability by a constant times $q^{2n+6}(r/q)^{2n}$, where $r/q=1+2q+O(q^2)$. This proves \cref{thm:finite}. The comparison gains $q^2$ and loses a factor of about $e^{5nq}$, so it stops at $n$ of order $q^{-1}\log(1/q)$.
+
+For larger $n$ typical circuits have many defects, and we compare configurations instead of bounds. Take a configuration that contributes to $H_{n+1}$. Unless the closed dual component of the circuit is much longer than $2n$, a positive fraction of the columns of the lattice is crossed by this component in exactly two horizontal edges and has few defects to its left. Delete such a column and glue the two sides. We get a configuration that contributes to $H_n$, and we lose two closed edges, whose cost is $q^2$. The heights of the two deleted edges can be read off from the image, up to a multiplicity that is $1$ except with tiny probability. Averaging over the columns shows that $H_{n+1}\le50q^2H_n$ up to small corrections. No asymptotics of $H_n$ are needed. The main work is to check that the clusters of $0$ and $(n+1)e$ behave well under the deletion.
+
+\cref{sec:id} contains the identity and \cref{sec:circ} the bound for circuits and the proof of \cref{thm:finite}. The expansion is proved in \cref{sec:exp}, \cref{thm:all} in \cref{sec:col}, and \cref{thm:rev} in \cref{sec:rev}. \cref{sec:check} describes numerical checks.
+
+\section{An identity for the two-point function}\label{sec:id}
+
+\subsection{Definitions}
+An edge of $\ZZ^2$ and the edge of the dual lattice $\ZZ^2+(\frac12,\frac12)$ that crosses it have the same state, so a dual edge is closed with probability $q$. A \emph{circuit} is a simple closed path in the dual lattice. \leavevmode\phantomsection\label{nt:Sinf}%
+For a finite connected set $S\subset\ZZ^2$ let $S^\infty$ be the unbounded component of $\ZZ^2\setminus S$, and \leavevmode\phantomsection\label{nt:Shat}%
+let $\wh S=\ZZ^2\setminus S^\infty$, which is $S$ with its holes filled. \leavevmode\phantomsection\label{nt:Gamma}%
+The dual edges of the edges between $\wh S$ and $S^\infty$ form a circuit \cite[Chapter 11]{Gri}, denoted $\Gamma(S)$. The vertices of $\ZZ^2$ inside $\Gamma(S)$ are those of $\wh S$. If $S$ is a finite open cluster, all edges between $S$ and its complement are closed, and $\Gamma(S)$ is closed.
+
+\leavevmode\phantomsection\label{nt:CD}%
+We write $b_n=ne$, and $C$ and $D$ for the clusters of $0$ and $b_n$. Let
+\leavevmode\phantomsection\label{nt:EW}%
+\begin{align}
+ E_n&=\{C=D\text{ is finite}\},\label{eq:En}\\
+ W_n&=\{C,D\text{ are finite},\ C\ne D,\ J\neq\emptyset\},\label{eq:Wn}
+\end{align}
+\leavevmode\phantomsection\label{nt:J}%
+where $J$ is the set of edges between $C$ and $D$. Thus $T_n=\PP(E_n)$. \leavevmode\phantomsection\label{nt:DJ}%
+Let $D$ be a finite set and $J$ a set of edges $\{u,v\}$ with $u\in D$, $v\notin D$. \leavevmode\phantomsection\label{nt:zeta}%
+Let $\zeta$ be a percolation configuration with parameter $p$, and let
+\leavevmode\phantomsection\label{nt:Phi}%
+\begin{equation}\label{eq:Phi}
+ \Phi(D,J)=\PP\Big(\begin{array}{@{}l@{}}\text{some $\{u,v\}\in J$ with $u\in D$ is $\zeta$-open, and $v$ is joined}\\ \text{to $\infty$ by a $\zeta$-open path that avoids $D$}\end{array}\Big).
+\end{equation}
+This is increasing in $J$. \leavevmode\phantomsection\label{nt:Q}%
+Let
+\begin{equation}\label{eq:HQ}
+ H_n=\tau_n-\theta^2,\qquad Q_n=\EE\big[\one_{W_n}\Phi(D,J)\big].
+\end{equation}
+
+\begin{proposition}\label{prop:id}
+If $p>1/2$, then $H_n=(1+\theta)T_n+Q_n$ for every $n\ge1$.
+\end{proposition}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:F}%
+Let $F_z$ be the event that the cluster of $z$ is finite. For $p>1/2$ there is almost surely exactly one infinite cluster \cite{Kes,Gri}, so $\tau_n=\PP(F_0^c\cap F_{b_n}^c)+T_n$. Since $\PP(F_0)=\PP(F_{b_n})=1-\theta$, we get
+\[
+ \tau_n=\theta^2+\operatorname{Cov}(\one_{F_0},\one_{F_{b_n}})+T_n .
+\]
+It remains to show that the covariance is $\theta T_n+Q_n$. \leavevmode\phantomsection\label{nt:Sval}%
+It equals the sum over finite sets $S\ni0$ of
+\[
+ \PP(C=S)\,\big[\PP(F_{b_n}\mid C=S)-\PP(F_{b_n})\big].
+\]
+If $b_n\in S$, the bracket is $1-(1-\theta)=\theta$. These terms add up to $\theta T_n$.
+
+Let $b_n\notin S$. The event $\{C=S\}$ depends only on the edges that touch $S$. \leavevmode\phantomsection\label{nt:omegastar}%
+Let $\omega^*$ be obtained from $\omega$ by replacing the states of these edges by those of an independent configuration. Conditionally on $C=S$, the configuration $\omega^*$ has law $\PP$. So the bracket is
+\[
+ \PP(b_n\conn\infty\text{ in }\omega^*\mid C=S)-\PP(b_n\conn\infty\text{ in }\omega\mid C=S).
+\]
+On $\{C=S\}$ no open edge of $\omega$ joins $S$ to its complement, so the open paths of $\omega$ from $b_n$ are open in $\omega^*$. Hence the bracket is the conditional probability that $D$ is finite and $b_n\conn\infty$ in $\omega^*$. Condition also on $D$. The set $D$ is still connected in $\omega^*$. If $b_n\conn\infty$ in $\omega^*$, consider an open path to infinity after its last visit to $D$. Its first edge $\{u,v\}$, $u\in D$, $v\notin D$, is closed in $\omega$ and open in $\omega^*$. So it touches $S$, that is, $v\in S$ and $\{u,v\}\in J$. The rest of the path avoids $D$. Conversely, such an edge and such a path give $b_n\conn\infty$ in $\omega^*$. Given $C=S$ and $D$, the edges of $J$ and the edges that do not touch $D$ are independent in $\omega^*$ and open with probability $p$. Indeed, those that touch $S$ are resampled, and the event that $C=S$ and $D$ has its given value does not depend on the others. The conditional probability is therefore $\Phi(D,J)$ if $J\ne\emptyset$ and $0$ otherwise.
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:Cn}%
+Let $\cC_n$ be the event that some closed circuit has $0$ and $b_n$ in its interior.
+
+\begin{corollary}\label{cor:bounds}
+If $p>1/2$, then $T_n\le\PP(\cC_n)$ and $(1+\theta)p^nq^{2n+4}\le(1+\theta)T_n\le H_n\le2\,\PP(\cC_n)$.
+\end{corollary}
+\begin{proof}
+On $E_n$ the circuit $\Gamma(C)$ is closed and surrounds $0$ and $b_n$. On $W_n$ the set $C\cup D$ is connected in $\ZZ^2$ and all edges leaving it are closed, so $\Gamma(C\cup D)$ is closed. Hence $E_n\cup W_n\subset\cC_n$. The two events are disjoint and $\Phi\le1$, so $H_n\le\theta T_n+\PP(E_n\cup W_n)\le2\PP(\cC_n)$. For the lower bound, let the $n$ edges between $0$ and $b_n$ on the axis be open and the $2n+4$ other edges that touch these $n+1$ vertices be closed.
+\end{proof}
+
+\section{Circuits and random walk}\label{sec:circ}
+
+\leavevmode\phantomsection\label{nt:C0}%
+Let $\cC_0$ be the event that some closed circuit surrounds $0$.
+
+\begin{lemma}\label{lem:circ}
+\leavevmode\phantomsection\label{nt:mc}%
+Let $0<q<1/4$. For every $m\ge0$,
+\begin{equation}\label{eq:circ}
+ \PP(\cC_m)\le\frac{q^2K^2r^{2m+2}}{(1-r^2)^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:G}%
+For $w\ge0$ let $G(w)$ be the sum of $q^{\text{length}}$ over all nearest neighbour walks in $\ZZ^2$ from $0$ to $(w,0)$. The probability that two dual vertices at displacement $(w,0)$ are joined by a closed dual path is at most $G(w)$. \leavevmode\phantomsection\label{nt:kappa}%
+Take the Fourier transform in the second coordinate and sum the resulting one-dimensional walks. This gives
+\[
+ G(w)=\frac1{2\pi}\int_{-\pi}^{\pi}\frac{e^{-w\kappa(\varphi)}}{\sqrt{(1-2q\cos\varphi)^2-4q^2}}\,d\varphi,\qquad \cosh\kappa(\varphi)=\frac1{2q}-\cos\varphi,\quad\kappa(\varphi)>0 .
+\]
+Since $\kappa(\varphi)\ge\kappa(0)$ and $e^{-\kappa(0)}=r$, we have $G(w)\le r^wG(0)$. The number of closed walks of length $2m$ from $0$ in $\ZZ^2$ is $\binom{2m}m^2$, so $G(0)=K$.
+
+\leavevmode\phantomsection\label{nt:gamma}%
+Let $\gamma$ be a closed circuit around $0$ and $b_m$. Let $x=-i-\frac12$, $i\ge0$, be its leftmost crossing of the horizontal axis, and let $x=m+j+\frac12$, $j\ge0$, be its rightmost crossing. At both places $\gamma$ uses a vertical edge between the heights $-\frac12$ and $\frac12$. Points of the axis to the left of the first crossing and to the right of the second are outside $\gamma$. Orient $\gamma$ so that its interior is on the right. Then it goes up along the first edge and down along the second. So the two arcs that remain after removing the two edges join the upper end of the first edge to the upper end of the second, and the lower end to the lower end. Each arc has displacement $(m+1+i+j,0)$ up to sign. The two edges and the two arcs are disjoint. By the BK inequality~\cite{BK},
+\[
+ \PP(\cC_m)\le\sum_{i,j\ge0}q^2G(m+1+i+j)^2\le q^2K^2\sum_{i,j\ge0}r^{2(m+1+i+j)} ,
+\]
+which is \eqref{eq:circ}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:finite}]
+The cluster of the origin is finite only if $\cC_0$ occurs, so $\theta\ge\theta_-$ by \cref{lem:circ}. By \cref{cor:bounds} and \cref{lem:circ},
+\[
+ \frac{H_{n+1}}{H_n}\le\frac{2\,\PP(\cC_{n+1})}{(1+\theta_-)(1-q)^nq^{2n+4}}\le R_n(q),\qquad
+ \frac{T_{n+1}}{T_n}\le\frac{\PP(\cC_{n+1})}{(1-q)^nq^{2n+4}}\le R_n(q),
+\]
+because $1+\theta_-\le2$. The quotient $r/q=4(1+\sqrt{1-4q})^{-2}$ is larger than $1$ and increases with $q$, and so do $K$, $r$, $1-\theta_-$ and $(1-q)^{-n}$. Hence $R_n(q)$ increases in $q$ and in $n$.
+\end{proof}
+
+As $q\to0$ we have $\log(r/q)=2q+O(q^2)$. Hence $\log R_n(q)=-2\log(1/q)+5nq+o(1)$ for $n=O(q^{-1}\log(1/q))$, which gives the asymptotic range in \cref{tab:range}.
+
+\section{Expansion for fixed \texorpdfstring{$n$}{n}}\label{sec:exp}
+
+\begin{proof}[Proof of \cref{thm:exp}]
+\leavevmode\phantomsection\label{nt:ell}%
+Fix $n$ and put $\ell=2n+4$. All error terms may depend on $n$. We show that
+\begin{equation}\label{eq:Hexp}
+ H_n=2q^{\ell}-nq^{\ell+1}+(2n^2+5n+8)q^{\ell+2}+O(q^{\ell+3}).
+\end{equation}
+Subtracting the same formula for $n+1$, which reads $H_{n+1}=2q^{\ell+2}+O(q^{\ell+3})$, gives \eqref{eq:exp}.
+
+\leavevmode\phantomsection\label{nt:boundary}%
+For a finite connected set $S$ let $|\partial S|$ be the number of edges between $S$ and its complement. This number is even. \leavevmode\phantomsection\label{nt:wh}%
+If $S$ meets $w$ columns and $h$ rows, then $|\partial S|\ge2w+2h$, with equality if and only if $S$ meets each of these rows and columns in an interval. Let $S$ contain $0$ and $b_n$, so that $w\ge n+1$. Then $|\partial S|\ge\ell$, \leavevmode\phantomsection\label{nt:S0}%
+with equality only for the row $S_0=\{0,\dots,n\}\times\{0\}$. Let $|\partial S|=\ell+2$. Then either $w=n+2$, $h=1$, and $S$ is one of two rows of $n+2$ points, or $w=n+1$, $h=2$, and $S$ consists of $S_0$ and a nonempty interval in the row above or below it. \leavevmode\phantomsection\label{nt:N}%
+There are
+\begin{equation}\label{eq:N}
+ N_n=2+(n+1)(n+2)
+\end{equation}
+such sets.
+
+The number of circuits of length $k$ that surround $0$ and $b_n$ is at most $k3^k$, so the configurations in which $\Gamma(C\cup D)$ has length at least $\ell+4$ contribute $O(q^{\ell+4})$ to $T_n$ and to $Q_n$. There are finitely many circuits of length at most $\ell+2$, and finitely many clusters inside them. Hence, up to $O(q^{\ell+3})$, $T_n$ is the sum over the sets $S$ with $|\partial S|\le\ell+2$ of $q^{|\partial S|}$ times the probability that $S$ is connected by open edges in $S$. A set whose outer circuit has length at most $\ell+2$ has no holes, so $|\partial S|$ is the length of $\Gamma(S)$. This gives
+\[
+ T_n=q^\ell(1-q)^n+N_nq^{\ell+2}+O(q^{\ell+3})=q^\ell-nq^{\ell+1}+\Big(\frac{n(n-1)}2+N_n\Big)q^{\ell+2}+O(q^{\ell+3}).
+\]
+By \cref{lem:circ} with $m=0$ we have $\theta=1-O(q^4)$, so $(1+\theta)T_n=2T_n+O(q^{\ell+4})$.
+
+\leavevmode\phantomsection\label{nt:A}%
+On $W_n$ let $A=C\cup D$. The circuit $\Gamma(A)$ is closed, and so are the edges of $J$, which lie between vertices of $A$. If $\Gamma(A)$ has length $\ell+2$, at least $\ell+3$ edges are closed. So up to $O(q^{\ell+3})$ only the case $\wh A=S_0$ matters. Then $A=S_0$, $C=\{0,\dots,i-1\}\times\{0\}$ and $D=\{i,\dots,n\}\times\{0\}$ for some $1\le i\le n$, and $J$ is a single edge. The probability of this is $q^{\ell+1}(1-q)^{n-1}$.
+
+In this case $\Phi(D,J)=(1-q)(1-O(q^2))$. Indeed, let $v=(i-1,0)$. With probability $1-O(q)$ the vertex $v$ is joined to infinity through the edge to $(i-1,1)$ and the half-plane above the axis. The same holds below the axis, and the two events are independent. Hence
+\[
+ Q_n=nq^{\ell+1}(1-q)^n+O(q^{\ell+3})=nq^{\ell+1}-n^2q^{\ell+2}+O(q^{\ell+3}).
+\]
+By \cref{prop:id} the coefficient of $q^{\ell+1}$ in $H_n$ is $-2n+n=-n$, and that of $q^{\ell+2}$ is $n(n-1)+2N_n-n^2=2n^2+5n+8$.
+\end{proof}
+
+\section{Removing a column}\label{sec:col}
+
+\leavevmode\phantomsection\label{nt:bb}%
+In this section $0<q\le10^{-8}$, $n\ge10^6$ and
+\[
+ b=(n+1,0),\qquad b'=(n,0).
+\]
+\leavevmode\phantomsection\label{nt:omega}%
+We compare a configuration $\omega$, in which we look at $0$ and $b$, with a configuration $\omega'$, in which we look at $0$ and $b'$. \leavevmode\phantomsection\label{nt:CDcol}%
+Let $C$, $D$ be the clusters of $0$ and $b$ in $\omega$ and $A=C\cup D$. Let
+\leavevmode\phantomsection\label{nt:Wplus}%
+\[
+ W^+=W_{n+1}\cap\{\Phi(D,J)>0\}.
+\]
+On $W^+$ some vertex of $C$ can be joined to infinity by a path in $\ZZ^2$ that avoids $D$. Since $C$ is connected and disjoint from $D$, this gives $C\subset D^\infty$. In particular $\Gamma(D)$ crosses all edges of $J$.
+
+\subsection{Good columns}
+Let $\omega\in E_{n+1}\cup W^+$. The circuits $\Gamma(A)$ and $\Gamma(D)$ are closed. \leavevmode\phantomsection\label{nt:cK}%
+Consider the connected components of the set of closed dual edges, which are almost surely finite since $q<\frac13$, and let $\cK$ be the union of those that contain $\Gamma(A)$ or $\Gamma(D)$. There are one or two of them. \leavevmode\phantomsection\label{nt:cj}%
+For $j\in\ZZ$ let $c_j$ be the number of edges of $\cK$ that are horizontal and cross the line $x=j$, plus the number of those that are vertical and lie on the line $x=j+\frac12$. Every edge is counted once, so $\sum_jc_j=|\cK|$. The connected set $A$ meets every column $x=j$ with $0\le j\le n+1$, so $\Gamma(A)$ has at least two horizontal edges over each of them, and $c_j\ge2$. \leavevmode\phantomsection\label{nt:delta}%
+Put
+\begin{equation}\label{eq:b}
+ \delta_j=c_j-2\ (1\le j\le n),\qquad \delta_j=c_j\ \text{otherwise},\qquad B=\sum_j\delta_j=|\cK|-2n .
+\end{equation}
+All $\delta_j$ are nonnegative. \leavevmode\phantomsection\label{nt:good}%
+We call $k\in\{1,\dots,n\}$ \emph{good} if
+\begin{equation}\label{eq:good}
+ \delta_{k+1}=0\qquad\text{and}\qquad\sum_{j=k-m}^{k}\delta_j\le\frac m2\quad\text{for all }m\ge0 .
+\end{equation}
+
+\begin{lemma}\label{lem:good}
+At most $3B$ of the numbers $1,\dots,n$ are not good.
+\end{lemma}
+\begin{proof}
+At most $B$ of them violate the first condition. If $k$ violates the second one, choose $m$ with $\sum_{j=k-m}^k\delta_j>m/2$ and call $[k-m,k]$ its window. Go through the violators from right to left, always passing to the largest violator that is not in a window chosen before. This gives disjoint windows that cover all violators. The sum over a window is an integer greater than $m/2$, hence at least $(m+1)/2$. So a window has at most twice as many elements as its sum, and there are at most $2B$ violators.
+\end{proof}
+
+Let $k$ be good. Then $\delta_{k-1}=\delta_k=\delta_{k+1}=0$. As $\delta_0\ge2$ and $\delta_{n+1}\ge2$, we have $2\le k\le n-1$. So $\cK$ has exactly two horizontal edges over each of the columns $k-1$, $k$, $k+1$, and no vertical edges on the lines $x=k\pm\frac12$. All six edges belong to $\Gamma(A)$. Since $\Gamma(A)$ cannot turn on the lines $x=k\pm\frac12$, the edges are at the same two heights in the three columns. \leavevmode\phantomsection\label{nt:hh}%
+We call the heights $h_2<h_1$; they are in $\ZZ+\frac12$. For $j\in\{k-1,k,k+1\}$ we have $\wh A\cap\{x=j\}=\{(j,y):h_2<y<h_1\}$. \leavevmode\phantomsection\label{nt:Scol}%
+We write
+\begin{equation}\label{eq:S}
+ S=\wh A\cap\{x=k\}=\{(k,y):h_2<y<h_1\}.
+\end{equation}
+
+\begin{lemma}\label{lem:cone}
+Let $k$ be good and $j\ge0$. If $(k-1-j,y)\in\wh A$, then $h_2-j<y<h_1+j$.
+\end{lemma}
+\begin{proof}
+The case $j=0$ was just noted. Let $j\ge1$ and suppose that $(k-1-j,y)\in\wh A$ with $y>h_1+j$. Then $y\ge h_1+j+\frac12$, \leavevmode\phantomsection\label{nt:fcone}%
+and $\Gamma(A)$ has an edge $f$ over column $k-1-j$ at height at least $y+\frac12\ge h_1+j+1$. The part of $\Gamma(A)$ to the left of $x=k-\frac12$ is an arc from $(k-\frac12,h_1)$ to $(k-\frac12,h_2)$. The edge $f$ divides it into two arcs, and we let both of them contain $f$. \leavevmode\phantomsection\label{nt:m12}%
+Let $k-m_1$ and $k-m_2$ be the leftmost columns over which they have horizontal edges, with $m_1\le m_2$. Put $d=m_1-j-1\ge0$.
+
+The arc that belongs to $m_1$ joins a point at height $h_1$ or $h_2$ to $f$, so it has at least $j+1$ vertical edges. They lie on lines $x=i+\frac12$ with $k-m_1-1\le i\le k-2$. Each of the two arcs passes at least twice over each of the $d$ columns $k-m_1,\dots,k-2-j$, once in each direction, because both of its ends lie to the right of these columns. So $\Gamma(A)$ has at least four horizontal edges over each of them. In the definition of $\delta_i$ two edges are subtracted for $i\in\{1,\dots,n\}$, where $\Gamma(A)$ has at least two horizontal edges, and none for other $i$. Hence
+\[
+ \sum_{i=k-m_1-1}^{k}\delta_i\ge(j+1)+2d .
+\]
+By \eqref{eq:good} with $m=m_1+1=j+2+d$ the left side is at most $(j+2+d)/2$. So $j+3d\le0$, a contradiction. The lower bound for $y$ is proved in the same way.
+\end{proof}
+
+\subsection{The contraction}
+\leavevmode\phantomsection\label{nt:psi}%
+Fix $k$ and define $\psi(x,y)=(x,y)$ for $x\le k-1$ and $\psi(x,y)=(x-1,y)$ for $x\ge k+1$. Given $\omega$, let $\omega'$ be the following configuration on $\ZZ^2$. An edge inside $\{x\le k-1\}$ keeps its state, and so do the edges $\{(k-1,y),(k,y)\}$. An edge inside $\{x\ge k\}$ takes the state that its translate by $(1,0)$ has in $\omega$. The states of the edges
+\begin{equation}\label{eq:removed}
+ \{(k,y),(k,y+1)\},\qquad\{(k,y),(k+1,y)\},\qquad y\in\ZZ,
+\end{equation}
+are not used. Hence $\omega'$ has law $\PP$ and is independent of the states of the edges \eqref{eq:removed}. \leavevmode\phantomsection\label{nt:lambda}%
+In the dual lattice the strip $k-\frac12<x<k+\frac12$ is collapsed. The horizontal dual edges over column $k$ and the vertical dual edges on $x=k+\frac12$ are deleted, and the lines $x=k\pm\frac12$ are glued to one line $\lambda=\{x=k-\frac12\}$; see \cref{fig:contract}.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{5mm}
+\begin{picture}(26,6)
+\thicklines
+\put(0,1){\line(1,0){9}}\put(9,1){\line(0,1){1}}\put(9,2){\line(1,0){2}}\put(11,2){\line(0,1){2}}
+\put(11,4){\line(-1,0){9}}\put(2,4){\line(0,1){1}}\put(2,5){\line(-1,0){1}}\put(1,5){\line(0,-1){1}}
+\put(1,4){\line(-1,0){1}}\put(0,4){\line(0,-1){3}}
+\thinlines
+\multiput(5,0.4)(0,0.5){9}{\line(0,1){0.25}}\multiput(6,0.4)(0,0.5){9}{\line(0,1){0.25}}
+\put(5.5,-0.2){\makebox(0,0){$k$}}
+\put(0.5,2.5){\circle*{0.25}}\put(0.9,2.3){$0$}
+\put(10.5,2.5){\circle*{0.25}}\put(9.8,2.3){$b$}
+\put(6.2,4.3){$h_1$}\put(6.2,0.3){$h_2$}
+\put(12.4,2.5){\vector(1,0){1.6}}
+\thicklines
+\put(15,1){\line(1,0){8}}\put(23,1){\line(0,1){1}}\put(23,2){\line(1,0){2}}\put(25,2){\line(0,1){2}}
+\put(25,4){\line(-1,0){8}}\put(17,4){\line(0,1){1}}\put(17,5){\line(-1,0){1}}\put(16,5){\line(0,-1){1}}
+\put(16,4){\line(-1,0){1}}\put(15,4){\line(0,-1){3}}
+\thinlines
+\multiput(20,0.4)(0,0.5){9}{\line(0,1){0.25}}
+\put(20,-0.2){\makebox(0,0){$\lambda$}}
+\put(15.5,2.5){\circle*{0.25}}\put(15.9,2.3){$0$}
+\put(24.5,2.5){\circle*{0.25}}\put(23.7,2.3){$b'$}
+\end{picture}
+\caption{Removing column $k$. The closed dual circuit $\Gamma(A)$ crosses the column in two horizontal edges, at the heights $h_1$ and $h_2$. After the strip between the dashed lines is collapsed to the line $\lambda$, a closed circuit around $0$ and $b'$ remains, with two edges fewer.}\label{fig:contract}
+\end{figure}
+
+\leavevmode\phantomsection\label{nt:cKp}%
+Let $k$ be good for $\omega\in E_{n+1}\cup W^+$, and let $\cK'$ be the image of $\cK$.
+
+\begin{lemma}\label{lem:K}
+\begin{enumerate}
+\item[(i)] $\cK'$ is a union of connected components of closed dual edges of $\omega'$. It meets $\lambda$ only in $(k-\frac12,h_1)$ and $(k-\frac12,h_2)$.
+\item[(ii)] For every circuit $\sigma'\subset\cK'$ there is a circuit $\sigma\subset\cK$, and for every circuit $\sigma\subset\cK$ there is a circuit $\sigma'\subset\cK'$, such that for all $z\in\ZZ^2$ outside column $k$, $z$ is inside $\sigma$ if and only if $\psi(z)$ is inside $\sigma'$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The set $\cK$ meets each of the lines $x=k\pm\frac12$ only in the points at heights $h_1$ and $h_2$, and the two points at the same height are joined by a horizontal edge of $\cK$. All closed dual edges of $\omega$ at these four points belong to $\cK$. This gives (i). In $\cK$ and in $\cK'$ all the points in question have degree two, with one horizontal edge on each side. So a circuit in $\cK'$ that visits one of the points $(k-\frac12,h_i)$ passes there from one side of $\lambda$ to the other. Hence it visits both, and inserting the two edges at the heights $h_1$ and $h_2$ over column $k$ gives a circuit in $\cK$. A circuit that visits neither point lies on one side of $\lambda$. The converse is the removal of these edges. A vertex $z=(j,y)$ with $j\ne k$ is inside a circuit if and only if the number of horizontal edges of the circuit over column $j$ above height $y$ is odd. This number is the same for $z$ and $\psi(z)$.
+\end{proof}
+
+We need the same for other circuits. They can cause trouble only if they are long. \leavevmode\phantomsection\label{nt:beta}%
+Let
+\begin{equation}\label{eq:beta}
+ \beta=0.24,\qquad s_0=\lceil\beta n/2\rceil .
+\end{equation}
+\leavevmode\phantomsection\label{nt:ellc}%
+Consider a component of closed dual edges with $\ell$ edges. We say that it is \emph{anchored on the left} if it contains the dual edge of $\{(-i-1,0),(-i,0)\}$ for some $0\le i<\ell$, and \emph{anchored on the right} if it contains that of $\{(n+1+i,0),(n+2+i,0)\}$ for some $0\le i<\ell$. \leavevmode\phantomsection\label{nt:B2}%
+Let $\cB_2$ be the event that $\omega\in E_{n+1}\cup W^+$ and some component $\cH\not\subset\cK$ of closed dual edges has at least $2s_0$ edges and is anchored on the left or on the right.
+
+\begin{lemma}\label{lem:lift}
+Let $\omega\in(E_{n+1}\cup W^+)\setminus\cB_2$, let $k$ be good and $s_0\le k\le n+1-s_0$. \leavevmode\phantomsection\label{nt:sigma}%
+Let $\sigma'$ be a closed circuit of $\omega'$ with $0$ or $b'$ inside. Then there is a closed circuit $\sigma$ of $\omega$ such that for all $z$ outside column $k$, $z$ is inside $\sigma$ if and only if $\psi(z)$ is inside $\sigma'$.
+\end{lemma}
+\begin{proof}
+If $\sigma'$ does not meet $\lambda$, it lies on one side of $\lambda$ and is a circuit of $\omega$ or a translate of one. If $\sigma'\subset\cK'$, use \cref{lem:K}. Otherwise $\sigma'$ is disjoint from $\cK'$ by \cref{lem:K}(i) and meets $\lambda$. We show that this is impossible.
+
+Suppose that $0$ is inside $\sigma'$. Then $\sigma'$ crosses the axis at some $x=-i-\frac12$, $i\ge0$. Follow $\sigma'$ from this edge in both directions until it first meets $\lambda$. This gives a path in $\{x\le k-\frac12\}$ with at least $2(k+i)$ edges. Its edges are closed in $\omega$ too, and form a connected set there that is disjoint from $\cK$. The component $\cH$ of $\omega$ that contains them has $\ell\ge2(k+i)\ge2s_0$ edges, and $i<\ell$. So $\cB_2$ occurs, a contradiction. If $b'$ is inside $\sigma'$, use in the same way a crossing at $x=n+i+\frac12$, $i\ge0$. The path has at least $2(n+1-k+i)\ge2s_0$ edges, and its preimage in $\omega$ crosses the axis at $x=n+i+\frac32$.
+\end{proof}
+
+We use the following fact several times. \emph{If $x$ and $y$ lie in different finite clusters, then some closed circuit has exactly one of them inside.} \leavevmode\phantomsection\label{nt:Cx}%
+If $y$ is not inside $\Gamma(C(x))$, where $C(x)$ is the cluster of $x$, take this circuit. If it is, then the cluster of $y$ lies in a hole of $C(x)$, and $x$ is not inside $\Gamma(C(y))$.
+
+\subsection{Images of the clusters}
+\leavevmode\phantomsection\label{nt:CDp}%
+Let $C'$ and $D'$ be the clusters of $0$ and $b'$ in $\omega'$, and let $J'$ be the set of edges between them.
+
+\begin{lemma}\label{lem:E}
+Let $k$ and $\omega$ be as in \cref{lem:lift}. If $\omega\in E_{n+1}$, then $\omega'\in E_n$.
+\end{lemma}
+\begin{proof}
+By \cref{lem:K} there is a closed circuit in $\cK'$, the image of $\Gamma(A)$, with $0$ and $b'$ inside. So $C'$ and $D'$ are finite. If they were different, a closed circuit of $\omega'$ would have exactly one of $0$, $b'$ inside. By \cref{lem:lift} a closed circuit of $\omega$ would have exactly one of $0$, $b$ inside, but $0\conn b$ in $\omega$.
+\end{proof}
+
+\begin{lemma}\label{lem:W}
+Let $k$ and $\omega$ be as in \cref{lem:lift}. If $\omega\in W^+$, then $\omega'\in W_n$ and
+\[
+ \Phi(D',J')\ge\Big(1-\frac q{(1-3q)^2}\Big)^2\Phi(D,J)\ge\tfrac12\Phi(D,J).
+\]
+\end{lemma}
+\begin{proof}
+As before, $C'$ and $D'$ are finite. The connected set $A$ meets column $k$, so $A\cap S\ne\emptyset$. Suppose that both $C$ and $D$ met $S$. Since $D\subset\wh D$ and $C\subset D^\infty$, the circuit $\Gamma(D)$ would contain a horizontal edge over column $k$ strictly between $h_2$ and $h_1$. This is impossible as $\Gamma(D)\subset\cK$. So exactly one of $C$ and $D$ meets $S$.
+
+\emph{Case 1: $D\cap S=\emptyset$.} Since $D$ is connected and contains $b$, it lies in $\{x\ge k+1\}$. If $(k+1,y)\in D$, then $(k,y)$ is joined to infinity by a horizontal half-line that avoids $D$, so $\Gamma(D)$ contains the vertical dual edge between these two points on the line $x=k+\frac12$. This is impossible, so $D\subset\{x\ge k+2\}$. All edges that touch $D$ lie in $\{x\ge k+1\}$ and are translated by the contraction. Hence $D'=\psi(D)$. In particular $0\notin D'$ and $C'\ne D'$.
+
+We claim that $\psi(J)\subset J'$. Let $\{u,v\}\in J$ with $u\in D$, $v\in C$. Suppose that $\psi(v)\notin C'$. The cluster of $\psi(v)$ is finite, because $\psi(v)$ is inside the image of $\Gamma(A)$. So there is a closed circuit $\sigma'$ of $\omega'$ with exactly one of $0$, $\psi(v)$ inside. If $\sigma'$ has $0$ or $b'$ inside or is contained in $\cK'$, then by \cref{lem:lift,lem:K} there is a closed circuit of $\omega$ that has exactly one of $0$, $v$ inside. This contradicts $v\in C$. Otherwise $\psi(v)$ is inside $\sigma'$ and $\sigma'$ is disjoint from $\cK'$. The dual edge of $\{u,v\}$ is in $\Gamma(D)\subset\cK$, so its image is not in $\sigma'$, and $\psi(u)$ is also inside $\sigma'$. Then so is its cluster $D'$, which contains $b'$, a contradiction. This proves the claim. So $J'\neq\emptyset$ and, by translation invariance, $\Phi(D',J')\ge\Phi(\psi(D),\psi(J))=\Phi(D,J)$.
+
+\emph{Case 2: $C\cap S=\emptyset$.} Now $C\subset\{x\le k-1\}$. The set $D$ meets column $k$, so $\Gamma(D)$ has horizontal edges over this column. They are the two edges at the heights $h_1$ and $h_2$, and $\Gamma(D)$ continues through them over the columns $k\pm1$. So $\wh D\cap\{x=k-1\}=\wh A\cap\{x=k-1\}$. Since $C\subset\wh A\cap D^\infty$, it follows that $C\subset\{x\le k-2\}$. The edges that touch $C$ are not changed by the contraction, so $C'=C$, and $b'\notin C'$.
+
+We claim that $J\subset J'$. Let $\{u,v\}\in J$ with $u\in D$ and $v\in C$. Both lie in $\{x\le k-1\}$. Suppose that $u\notin D'$. As in Case 1 the cluster of $u$ in $\omega'$ is finite, and there is a closed circuit $\sigma'$ of $\omega'$ with exactly one of $u$, $b'$ inside. If it has $b'$ or $0$ inside or is contained in $\cK'$, there is a closed circuit of $\omega$ that has exactly one of $u$, $b$ inside, a contradiction to $u\in D$. Otherwise $u$ is inside $\sigma'$ and $\sigma'$ does not contain the dual edge of $\{u,v\}$, which is in $\cK'$. So $v$ is inside $\sigma'$ and with it $C'\ni0$, a contradiction. This proves the claim, and $\omega'\in W_n$.
+
+It remains to compare $\Phi(D',J')$ with $\Phi(D,J)$. By \cref{lem:K} the image of $\Gamma(D)$ is a closed circuit of $\omega'$ with $b'$ inside, and in $\{x\le k-1\}$ its interior agrees with $\wh D$. Hence
+\begin{equation}\label{eq:Dprime}
+ D'\cap\{x\le k-1\}\subset\wh D\subset\wh A .
+\end{equation}
+Here $\wh D\subset\wh A$ because $D\subset A$ gives $A^\infty\subset D^\infty$.
+\leavevmode\phantomsection\label{nt:pi}%
+Suppose that the event in \eqref{eq:Phi} occurs for $(D,J)$, with an open edge $\{u,v\}\in J$ and a path $\pi$ from $v\in C$ to infinity that avoids $D$. Since $v\in D^\infty$, the path $\pi$ avoids $\wh D$. If $\pi$ leaves $\{x\le k-1\}$, let $(k-1,y)$ be its last vertex before the first exit. As this vertex is not in $\wh D$, we have $y>h_1$ or $y<h_2$. \leavevmode\phantomsection\label{nt:cR}%
+So $\Phi(D,J)\le\PP(\cR)$, where $\cR$ is the following event. Some $\{u,v\}\in J$ with $v\in C$ is $\zeta$-open, and in $\{x\le k-1\}\setminus\wh D$ the vertex $v$ is joined by a $\zeta$-open path to infinity or to a point $(k-1,y)$ with $y>h_1$ or $y<h_2$.
+
+\leavevmode\phantomsection\label{nt:V}%
+Consider the wedge
+\begin{equation}\label{eq:V}
+ V_+=\{(k-1-j,\,h_1+\tfrac12+i):i\ge j\ge0\}.
+\end{equation}
+By \cref{lem:cone} it is disjoint from $\wh A$. \leavevmode\phantomsection\label{nt:cRpm}%
+Let $\cR_+$ be the event that its apex $(k-1,h_1+\frac12)$ is joined to infinity by a $\zeta$-open path in $V_+$. Define $V_-$ and $\cR_-$ in the same way below, with apex $(k-1,h_2-\frac12)$ and the points $(k-1-j,h_2-\frac12-i)$, $i\ge j\ge0$. Suppose that $\cR$, $\cR_+$ and $\cR_-$ occur, and that $v$ is joined to $(k-1,y)$ as in $\cR$. Take the two infinite paths in $V_\pm$ self-avoiding. Together with the segment $\wh D\cap\{x=k-1\}$ between their starting points they divide $\{x\le k-1\}$ into a left part and a right part, and the right part is contained in $V_+\cup V_-$, since each row of $V_\pm$ is a segment that ends at column $k-1$ and the two paths meet every row of their wedges. The vertex $v\in\wh A$ is in the left part, because the right part lies in $V_+\cup V_-$, which is disjoint from $\wh A$, and $(k-1,y)$ is on one of the paths or in the right part. The path from $v$ to $(k-1,y)$ avoids the segment, so it meets one of the two infinite paths. Hence $v$ is joined to infinity by an open path in $\{x\le k-1\}\setminus\wh D$. If $v$ is joined to infinity as in $\cR$, this holds without $\cR_\pm$. By \eqref{eq:Dprime} the path avoids $D'$, and $\{u,v\}\in J'$. By the Harris inequality~\cite{Har}
+\[
+ \Phi(D',J')\ge\PP(\cR\cap\cR_+\cap\cR_-)\ge\Phi(D,J)\,\PP(\cR_+)\,\PP(\cR_-).
+\]
+
+Finally we bound $\PP(\cR_+)$. Shift the apex to the origin, so that the wedge is $\{(-j,i):i\ge j\ge0\}$. \leavevmode\phantomsection\label{nt:Fwedge}%
+Suppose that the cluster of the apex in the wedge is finite, and let $F$ be the union of this cluster and the finite components of its complement in the wedge. A wedge with a finite set removed has only one infinite component, so $F$ and its complement in the wedge are both connected. The edges between $F$ and the rest of the wedge are closed, and their dual edges form a path that starts at the side $x=0$, by crossing an edge $\{(0,i),(0,i+1)\}$ with $i\ge0$, and ends at the diagonal side. (If both ends were on the same side, $F$ would contain the whole other side and be infinite.) The set $F$ contains $(0,0),\dots,(0,i)$. For $1\le m\le i$ either the row $\{(-j,m):0\le j\le m\}$ is not contained in $F$ and contains an edge of the cut, or $(-m,m)\in F$ and the column $\{(-m,i'):i'\ge m\}$ contains a vertical edge of the cut. These edges are different for different $m$ and different from $\{(0,i),(0,i+1)\}$. So the path has $\ell\ge i+1$ edges. For given $i$ and $\ell$ there are at most $3^{\ell-1}$ such paths. Thus
+\[
+ 1-\PP(\cR_+)\le\sum_{\ell\ge1}\ell\,3^{\ell-1}q^\ell=\frac q{(1-3q)^2},
+\]
+and the same bound holds for $\cR_-$.
+\end{proof}
+
+\subsection{Multiplicity}
+\leavevmode\phantomsection\label{nt:Gk}%
+For $1\le k\le n$ let $\cG_k$ be the event that $\omega\in(E_{n+1}\cup W^+)\setminus\cB_2$ and $k$ is good.
+
+\begin{lemma}\label{lem:mult}
+\leavevmode\phantomsection\label{nt:eta}%
+Let $\eta=q^2/(1-\PP(\cC_n))$. If $s_0\le k\le n+1-s_0$, then
+\[
+ \PP(E_{n+1}\cap\cG_k)\le\eta\,T_n,\qquad \EE\big[\one_{W^+\cap\cG_k}\Phi(D,J)\big]\le2\eta\,Q_n .
+\]
+\end{lemma}
+\begin{proof}
+Let $\omega\in\cG_k$. The component of $\cK'$ that contains the image of $\Gamma(A)$ is a component of closed dual edges of $\omega'$. It contains a circuit around $0$ and $b'$, and it meets $\lambda$ in exactly two points, at the heights $h_1$ and $h_2$. \leavevmode\phantomsection\label{nt:M}%
+Let $M(\omega')$ be the number of components of closed dual edges of $\omega'$ that contain a circuit around $0$ and $b'$. Given $\omega'$ there are at most $M(\omega')$ possibilities for the pair $(h_1,h_2)$, namely one for each component counted by $M$ that meets $\lambda$ in exactly two points. For the actual pair the two edges in \eqref{eq:removed} that are crossed by the dual edges over column $k$ at these heights are closed. The edges in \eqref{eq:removed} are independent of $\omega'$. By \cref{lem:E,lem:W},
+\[
+ \PP(E_{n+1}\cap\cG_k)\le q^2\,\EE[M\one_{E_n}],\qquad
+ \EE\big[\one_{W^+\cap\cG_k}\Phi(D,J)\big]\le2q^2\,\EE\big[M\one_{W_n}\Phi(D',J')\big].
+\]
+On the right $M$, $D'$ and $J'$ are functions of a configuration with law $\PP$. We claim that on $E_n\cup W_n$
+\begin{equation}\label{eq:M}
+ \EE[M\mid C',D']\le\frac1{1-\PP(\cC_n)} .
+\end{equation}
+This proves the lemma, since $J'$ is a function of $(C',D')$.
+
+\leavevmode\phantomsection\label{nt:Ap}%
+Let $A'=C'\cup D'$. A closed circuit $\sigma$ around $0$ and $b'$ has $C'$ and $D'$ inside. If it contains the dual of an edge $\{s,t\}$ with $s\in A'$, then $t$ is outside $\sigma$ and hence in $(A')^\infty$. So this dual edge belongs to $\Gamma(A')$, and $\sigma$ is in the component of $\Gamma(A')$. The other components counted by $M$ contain circuits that use only edges not touching $A'$. Given $(C',D')$ these edges are independent and closed with probability $q$. If $M-1\ge i$, then $\cC_n$ occurs $i$ times disjointly on these edges. By the BK inequality $\PP(M-1\ge i\mid C',D')\le\PP(\cC_n)^i$, and summing over $i\ge0$ gives \eqref{eq:M}.
+\end{proof}
+
+\subsection{Long components}
+\leavevmode\phantomsection\label{nt:B1}%
+Let $\cB_1$ be the event that $\omega\in E_{n+1}\cup W^+$ and $|\cK|\ge(2+\beta)n$, and let $\cB=\cB_1\cup\cB_2$.
+
+\begin{lemma}\label{lem:long}
+If $0<q\le10^{-8}$ and $n\ge10^6$, then $\PP(\cB)\le10\,(e^{0.001}\cdot\tfrac{27}4q)^{2.24n}$.
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{nt:aell}%
+Let $a_\ell$ be the number of connected sets of $\ell$ edges of the square lattice that contain a given edge. Such a set has at most $2\ell+4$ neighbouring edges, that is, edges outside the set that share an endpoint with it. This follows by induction on $\ell$: a single edge has six neighbours, and an added edge was a neighbour before and brings at most three new ones. In percolation with parameter $\frac13$ the probability that the cluster of the given edge is a given set of $\ell$ edges is at least $(\frac13)^\ell(\frac23)^{2\ell+4}$. The sum over all sets is at most $1$, so
+\begin{equation}\label{eq:animals}
+ a_\ell\le\frac{81}{16}\Big(\frac{27}4\Big)^\ell .
+\end{equation}
+
+The component of $\Gamma(A)$ is anchored on the left, since $\Gamma(A)$ crosses the axis at some $x=-i-\frac12$, $i\ge0$, and surrounds $0$, so that it has more than $i$ edges. In the same way the component of $\Gamma(D)$ is anchored on the right. The circuit $\Gamma(A)$ has at least $2(n+2)+2$ edges, and the component $\cH$ in the definition of $\cB_2$ has at least $2s_0\ge\beta n$ edges. So if $\cB$ occurs, one of the following holds.
+\begin{enumerate}
+\item[(a)] One component of closed dual edges is anchored on the left and has at least $(2+\beta)n$ edges.
+\item[(b)] Two different components have at least $(2+\beta)n$ edges together, the first is anchored on the left, and the second is anchored on the left or on the right.
+\end{enumerate}
+Different components have no edge in common. A set of $\ell$ edges is closed with probability $q^\ell$, and there are $\ell$ possible anchors on each side. \leavevmode\phantomsection\label{nt:rhoM}%
+With $\rho=\frac{27}4q$ and $M_0=\lceil(2+\beta)n\rceil$ we get
+\[
+ \PP(\cB)\le\sum_{m\ge M_0}\Big[\frac{81}{16}m+2\Big(\frac{81}{16}\Big)^2\sum_{\ell_1+\ell_2=m}\ell_1\ell_2\Big]\rho^m\le\sum_{m\ge M_0}9m^3\rho^m ,
+\]
+because the inner sum is less than $m^3/6$. For $m\ge2\cdot10^6$ we have $m^3\le e^{m/1000}$. The remaining geometric series has ratio $e^{0.001}\rho\le10^{-7}$ and gives the claim.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of \cref{thm:all}}{Proof of the first theorem}}
+\begin{proof}[Proof of \cref{thm:all}]
+Let $0<q\le10^{-8}$. For $q=10^{-8}$ and $n=10^6$ we have $\log R_n(q)<-36$. By \cref{thm:finite} the inequalities $\tau_n>\tau_{n+1}$ and $T_n>T_{n+1}$ hold for all $n\le10^6$. Let $n\ge10^6$.
+
+\leavevmode\phantomsection\label{nt:I}%
+Let $I$ be the set of integers $k$ with $s_0\le k\le n+1-s_0$. Then $(1-\beta)n\le|I|\le n$. On $(E_{n+1}\cup W^+)\setminus\cB$ we have $B<\beta n$, so by \cref{lem:good} at least $(1-4\beta)n=n/25$ elements of $I$ are good. Averaging over $k\in I$ and using \cref{lem:mult}, we get
+\[
+ T_{n+1}\le\PP(\cB)+\frac{25}n\sum_{k\in I}\PP(E_{n+1}\cap\cG_k)\le\PP(\cB)+25\eta T_n
+\]
+and, in the same way, $Q_{n+1}\le\PP(\cB\cap W^+)+50\eta Q_n$. The first bound also holds with $\PP(\cB\cap E_{n+1})$ in place of $\PP(\cB)$. By \cref{prop:id},
+\begin{equation}\label{eq:main}
+ H_{n+1}\le2\,\PP(\cB)+50\,\eta\,H_n .
+\end{equation}
+By \cref{lem:circ} we have $\PP(\cC_n)\le q$, so $50\eta\le51q^2$. By \cref{cor:bounds,lem:long},
+\[
+ \frac{2\,\PP(\cB)}{q^2H_n}\le\frac{2\,\PP(\cB)}{q^2T_n}\le20\,q^{-6}\Big[\big(\tfrac{27}4e^{0.001}\big)^{2.24}\,\frac{q^{0.24}}{1-q}\Big]^n .
+\]
+The right side is increasing in $q$, since $0.24n>6$. For $q=10^{-8}$ the logarithm of the bracket is less than $-0.141$. So the right side is at most $20\cdot10^{48}e^{-141000}<1$ for $n=10^6$, and it is smaller for larger $n$. Hence $2\PP(\cB)\le q^2T_n\le q^2H_n$. This gives $T_{n+1}\le27q^2T_n<T_n$ and $H_{n+1}\le52q^2H_n<H_n$, which is \eqref{eq:rate} and implies $\tau_{n+1}<\tau_n$.
+\end{proof}
+
+\section{Different directions}\label{sec:rev}
+
+\leavevmode\phantomsection\label{nt:xi}%
+For $0<s<\frac12$ and $z\in\ZZ^2$ let
+\begin{equation}\label{eq:xi}
+ \xi_s(z)=-\lim_{k\to\infty}\frac1k\log\PP_s(0\conn kz).
+\end{equation}
+By the Harris inequality $k\mapsto\PP_s(0\conn kz)$ is supermultiplicative, so the limit exists and
+\begin{equation}\label{eq:sub}
+ \PP_s(0\conn z)\le e^{-\xi_s(z)} .
+\end{equation}
+The function $\xi_s$ extends to a norm on $\RR^2$ \cite[Section 1.1.1]{CIV}, and its unit ball is strictly convex \cite[Theorem B]{CIV}; for Bernoulli percolation this is also proved in~\cite{CI}. The hypothesis of \cite[Theorem B]{CIV} is an exponential decay, in finite boxes, of the probability of reaching the boundary \cite[Section 1.1.3]{CIV}. For independent percolation it says that the probability that $0$ is joined to a vertex outside $[-N,N]^2$ decays exponentially in $N$. This holds for all densities below the critical point~\cite{AB,DCT}, and on $\ZZ^2$ the critical point is $\frac12$~\cite{Kes}. \leavevmode\phantomsection\label{nt:v}%
+Let $v=(1,1)$ and $e_2=(0,1)$. Since $\xi_s(e)=\xi_s(e_2)$ and $e$, $e_2$ are not parallel,
+\begin{equation}\label{eq:strict}
+ \xi_s(v)<\xi_s(e)+\xi_s(e_2)=2\xi_s(e).
+\end{equation}
+
+\begin{proof}[Proof of \cref{thm:rev} for $p<\frac12$]
+By \eqref{eq:sub} $\PP_p(0\conn(2m-1)e)\le e^{-(2m-1)\xi_p(e)}$, and $\PP_p(0\conn mv)=e^{-m\xi_p(v)+o(m)}$. By \eqref{eq:strict} the second is larger for all large $m$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:rev} for $p>\frac12$]
+Let $q=1-p<\frac12$. \leavevmode\phantomsection\label{nt:Hz}%
+For $z\in\ZZ^2$ let $H(z)=\PP_p(0\conn z)-\theta^2$. The proof of \cref{prop:id} does not use that $b_n$ is on the axis, so $H(z)\ge\PP_p(0\conn z,\ 0\nconn\infty)$. We compare $H((2m-1)e)$ with $H(mv)$.
+
+\emph{Upper bound.} In the proof of \cref{lem:circ} replace $G(w)$ by $\PP_q(0\conn we)\le e^{-w\xi_q(e)}$. \leavevmode\phantomsection\label{nt:c0}%
+With \cref{cor:bounds} this gives
+\begin{equation}\label{eq:up}
+ H(ne)\le2\sum_{i,j\ge0}e^{-2(n+1+i+j)\xi_q(e)}\le c_0e^{-2n\xi_q(e)},\qquad c_0=c_0(q).
+\end{equation}
+
+\emph{Lower bound.} \leavevmode\phantomsection\label{nt:Lambda}%
+Fix $L\ge1$, and let $\Lambda_\rho=[-\rho,\rho]^2$. By the Harris inequality $\PP_p(0\conn Lv)\ge\theta^2$. So for $\rho=\rho(L)\ge L$ large enough, $0$ and $Lv$ are joined by an open path in $\Lambda_\rho$ with probability at least $\theta^2/2$. For large $\rho$ it also holds with probability at least $\frac12\PP_q(0\conn Lv)$ that a dual vertex $y$ and $y+Lv$ are joined by a closed dual path in $y+\Lambda_\rho$. \leavevmode\phantomsection\label{nt:xy}%
+Let $x_i=iLv$ for $0\le i\le k$, and $y_i^\pm=x_i+(\frac12,\frac12)\pm(-3\rho,3\rho)$. \leavevmode\phantomsection\label{nt:U}%
+Let $U$ be the union of the squares $x_i+\Lambda_\rho$ and $U^\pm$ the union of the squares $y_i^\pm+\Lambda_\rho$. On $U$ the function $x_2-x_1$ is at most $2\rho$ in absolute value, and on $U^\pm$ it differs from $\pm6\rho$ by at most $2\rho$. So the three sets are disjoint and at distance at least $\sqrt2\rho$ from each other. Consider the following events.
+\begin{enumerate}
+\item[(a)] For $0\le i<k$, $x_i$ and $x_{i+1}$ are joined by an open path in $x_i+\Lambda_\rho$.
+\item[(b)] For $0\le i<k$ and both signs, $y_i^\pm$ and $y_{i+1}^\pm$ are joined by a closed dual path in $y_i^\pm+\Lambda_\rho$.
+\item[(c)] Two fixed dual paths are closed, one from $y_0^+$ to $y_0^-$ that passes around $U$ on the side of $-v$, and one from $y_k^+$ to $y_k^-$ on the side of $v$. They do not cross edges in $U$, and their lengths are bounded in terms of $\rho$.
+\end{enumerate}
+The event (a) depends on edges in $U$, the events (b) and (c) on other edges. The events in (a) are increasing and those in (b) and (c) are decreasing. \leavevmode\phantomsection\label{nt:cL}%
+By the Harris inequality all of them occur with probability at least
+\begin{equation}\label{eq:low}
+ c(L)\Big[\frac{\theta^2}2\Big(\frac{\PP_q(0\conn Lv)}2\Big)^2\Big]^k ,\qquad c(L)>0 .
+\end{equation}
+In this case the closed dual paths form a closed curve that winds once around the connected set $U$. Hence $0$ and $kLv$ are in the same cluster and this cluster is finite, so \eqref{eq:low} is a lower bound for $H(kLv)$.
+
+As $L\to\infty$, the logarithm of the bracket in \eqref{eq:low} is $-2L\xi_q(v)+o(L)$. By \eqref{eq:strict} we can fix $L$ such that it is larger than $-4L\xi_q(e)$. For $m=kL$ the upper bound \eqref{eq:up} for $H((2m-1)e)$ is a constant times $e^{-4kL\xi_q(e)}$. So $H((2m-1)e)<H(mv)$ for all large $k$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:rev} for $p=\frac12$]
+\leavevmode\phantomsection\label{nt:sN}%
+Write $s(N)=\PP_{1/2}(0\conn Ne)$ and $m(N)=\lfloor N/\sqrt2+\frac12\rfloor$. We first show that
+\begin{equation}\label{eq:rot}
+ \PP_{1/2}\big(0\conn m(N)v\big)=(1+o(1))\,s(N)\qquad(N\to\infty).
+\end{equation}
+The point $m(N)v/N$ is at distance at most $1/(\sqrt2N)<1/N$ from the image of $e$ under the rotation by $\pi/4$. \leavevmode\phantomsection\label{nt:a}%
+Let $a>3$. We apply \cite[Corollary 1.5]{DKKMO} with cluster weight $1$, mesh $1/N$, the open disc of radius $a$ around $0$, which is invariant under rotations, the two points $0$ and $e$, the partition with one block, the rotation by $\pi/4$ and $\varepsilon\le1$. The two points are at distance at least $\varepsilon$ from each other and from the boundary of the disc, and the corollary allows any vertex within one mesh of the rotated point. So the probabilities that $0$ is joined to $Ne$ and to $m(N)v$ by open paths in the discretisation of the disc used there, enlarged by the factor $N$, have a ratio that tends to $1$ as $N\to\infty$. For large $N$ this enlarged set contains the vertices of $\ZZ^2$ within distance $(a-1)N$ of $0$ and is contained in the disc of radius $aN+1$.
+
+We compare these probabilities with those in the plane. Let $z$ be one of the two points. If $0\conn z$, but not in this set, then $0$ and $z$ are joined to distance $N/4$, and there is an open path from the circle of radius $2N$ to the circle of radius $(a-1)N$ around $0$. These three events depend on disjoint sets of edges. \leavevmode\phantomsection\label{nt:C1}%
+By the Russo--Seymour--Welsh theorem \cite[Chapter 11]{Gri} the third one has probability at most $C_1a^{-c_1}$. By the same theorem and the Harris inequality, $\PP_{1/2}(0\conn z)$ is at least a constant times the product of the probabilities of the first two. Indeed, it suffices to have in addition open circuits around $0$ and around $z$ in annuli with radii $N/8$ and $N/4$ and an open path that connects these circuits. So the plane and this set give the same probability up to a factor $1+O(a^{-c_1})$, uniformly in $N$. Let $N\to\infty$ and then $a\to\infty$.
+
+\leavevmode\phantomsection\label{nt:C2}%
+By the Russo--Seymour--Welsh theorem there are $C_2,\alpha>0$ with $s(N)\le C_2N^{-\alpha}$. Suppose that $s(2m-1)\ge\PP_{1/2}(0\conn mv)$ for all large $m$. \leavevmode\phantomsection\label{nt:fN}%
+Choose $\varepsilon>0$ with $1-\varepsilon>(4/3)^{-\alpha}$, and let $f(N)=2m(N)-1$. By \eqref{eq:rot}, $s(f(N))\ge(1-\varepsilon)s(N)$ for all large $N$. Moreover $f(N)>\sqrt2N-2\ge\frac43N$ for $N\ge25$. Iterating from a large $N_0$ gives $N_i=f^i(N_0)\ge(4/3)^iN_0$ and
+\[
+ (1-\varepsilon)^is(N_0)\le s(N_i)\le C_2N_0^{-\alpha}(4/3)^{-\alpha i}
+\]
+for all $i$, a contradiction. So $s(2m-1)<\PP_{1/2}(0\conn mv)$ for infinitely many $m$.
+\end{proof}
+
+\section{Numerical checks}\label{sec:check}
+None of the proofs above depends on a computer search. The numbers in \cref{tab:range} and in the proof of \cref{thm:all} are evaluations of the displayed formulas in double precision. We also made the following tests with short programs that use only the Python standard library.
+
+For $n=1$ the probabilities $\tau_1$ and $\tau_2$ were computed as power series in $q$ modulo $q^9$ in finite boxes with free and with wired boundary. These give lower and upper bounds for the values on $\ZZ^2$. The two series agree, so the coefficients are those of $\ZZ^2$:
+\begin{align*}
+ \tau_1&=1-2q^4-6q^6+7q^7-28q^8+O(q^9),\\
+ \tau_2&=1-2q^4-8q^6+8q^7-41q^8+O(q^9).
+\end{align*}
+The difference is $2q^6-q^7+13q^8+O(q^9)$, as in \cref{thm:exp}. The number $N_n$ in \eqref{eq:N} was confirmed by enumeration for $n\le5$.
+
+\cref{prop:id} has a version for a finite graph in which one vertex plays the part of infinity. It was confirmed in exact rational arithmetic on three graphs with at most ten edges.
+
+The column removal was tested on $3000$ random configurations with $5\le n\le15$, all edges far from the axis being open. We checked \cref{lem:good,lem:cone,lem:E} and the inclusions between clusters and between edge sets in the proof of \cref{lem:W}. The columns used were the good columns that no other long closed component excludes in the proof of \cref{lem:lift}. This gave $938$ removals in the case $C=D$, and $269$ and $274$ removals in the two cases of \cref{lem:W}. No violation was found.
+
+At $p=1/10$ we summed over self-avoiding paths of length at most $11$ and bounded the contribution of longer paths. This gives $\PP(0\conn(5,0))<1.36\cdot10^{-5}$. The exact probability of a connection inside a box of $4\times4$ vertices gives $\PP(0\conn(3,3))>1.99\cdot10^{-5}$. These bounds are sharper than those for the same pair in~\cite{Shm}.
+
+\section*{Open problems}
+\begin{enumerate}
+\item \emph{Intermediate densities.} Is $\tau_n>\tau_{n+1}$ for all $n\ge1$ when $p\ge0.99$? \cref{thm:finite} covers $n\le180$. For large $n$ the proof stops at \cref{lem:long}, where the entropy factor $(27/4)^{(2+\beta)n}$ must be beaten by $q^{\beta n}$ with $\beta<\frac14$. This fails for $q$ larger than about $3.4\cdot10^{-8}$.
+\item \emph{The whole supercritical phase.} Is $\tau_n>\tau_{n+1}$ for all large $n$ when $\frac12<p<1$? For $T_n$ this follows from the asymptotics $T_n\sim c\,n^{-2}e^{-2n\xi_q(e)}$, $c=c(p)>0$, of Campanino, Ioffe and Louidor \cite[Theorem A]{CIL}. \cref{prop:id} reduces the question to the term $Q_n$, for which no such asymptotics are known to us.
+\item \emph{Higher dimensions.} Is $\PP_p(0\conn ne)$ decreasing in $n$ on $\ZZ^d$, $d\ge3$, when $p$ is close to $1$? The proof of \cref{prop:id} uses only the uniqueness of the infinite cluster. The other steps use circuits. In $\ZZ^d$ a minimal cut is a surface, and one would need columns near which it is a product. For $T_n$, the asymptotics in the recent preprint of Aoun and Khettabi~\cite{AK} hold for all $p>p_c(\ZZ^d)$ and give $T_n>T_{n+1}$ for all large $n$; see also~\cite{FH}. For large $n$ the missing part is again $Q_n$.
+\item \emph{Other directions.} For $p$ close to $1$, is $\PP_p(0\conn(m+1,y))<\PP_p(0\conn(m,y))$ for all $m\ge0$ and $y\in\ZZ$? The case $y=0$, $m\ge1$ is \cref{thm:all}. When $|y|$ is comparable to $m$ the shortest circuits around $0$ and $(m,y)$ contain many vertical edges, and there are too few good columns.
+\item \emph{Critical reversals.} At $p=\frac12$, does the inequality in \cref{thm:rev} hold for all large $m$? By \eqref{eq:rot} it would follow from $\limsup_{N\to\infty}s(f(N))/s(N)<1$ with $f$ as in the proof. We cannot derive this from the bound $s(N)\le C_2N^{-\alpha}$.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked with the Brain framework~\cite{BrainFramework} and with Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods. It is described in~\cite{MathBrainPaper}.
+
+\section*{Code and data}
+The programs of \cref{sec:check}, and the program that evaluates \cref{tab:range} and the constants in the proof of \cref{thm:all}, are distributed with the source of this paper, in the directory \texttt{code}, each with its output. They are also at \url{https://github.com/yspennstate/monotonicity-of-the-two-point-function-of-planar-percolation-at-high-density}. They use Python~3 and its standard library only. No data were used. Math Brain, the shared memory in which the AI systems record and look up claims and proofs, is not public; a description of its method, with a worked example, is at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of the author's research project on AI systems proving mathematical problems. The question about $\tau_n$ is due to van den Berg and was published by de Lima, Procacci and Sanchis~\cite{dLPS}. The question about the graph distance is due to Campos and de Lima~\cite{CdL}.
+
+In December 2026 Codex (OpenAI) found a proof that $\tau_n>\tau_{n+1}$ for $q\le10^{-8}$ and $n\le10^{-6}q^{-2}$, by circuit bounds with a comparison to random walks. It also found the inequalities for $n\le150$ and $p\ge0.99$, the first two terms of the expansion in \cref{thm:exp}, and the proof of \cref{thm:rev}. A Claude Opus 5.5 (Anthropic) instance, working separately, found a condition of the form in \cref{thm:finite}, for all $q<\frac14$, with a larger constant. Claude Opus 5.6 (Anthropic) checked this work and wrote the draft of the paper. It added \cref{prop:id} in the present form, the column removal of \cref{sec:col}, which removes the restriction on $n$ in \cref{thm:all}, the constant in \cref{lem:circ}, and the third term in \cref{thm:exp}. It also wrote the programs described in \cref{sec:check}. A Claude Fable 5.2 (Anthropic) instance, which was given only the draft and the programs, derived the arguments of \cref{sec:id,sec:circ,sec:exp,sec:col,sec:rev} again, tested the column removal with programs of its own, found no false step, and listed repairs of wording, notation and citation. Claude Sonnet 5.6 (Anthropic) made these repairs, checked the new citations, reran the programs and prepared this version. A separate Claude Sonnet 5.6 instance then read \cref{sec:col} and the proof of \cref{thm:all} again and found no false step; five steps that it found unsaid were written in.
+
+No mathematician has read the proofs. These checks are not peer review or formal verification.
+The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{AB} M. Aizenman and D. J. Barsky, \emph{Sharpness of the phase transition in percolation models}, Comm. Math. Phys. 108 (1987), no. 3, 489--526. \url{https://doi.org/10.1007/BF01212322}
+\bibitem{AK} Y. Aoun and K. Khettabi, \emph{Non-perturbative finite connectivities in supercritical Bernoulli percolation on $\mathbb Z^d$ with $d\ge3$}, preprint, 2026. arXiv:2610.08682
+\bibitem{vdB} J. van den Berg, \emph{A counterexample to a conjecture of J. M. Hammersley and D. J. A. Welsh concerning first-passage percolation}, Adv. in Appl. Probab. 15 (1983), no. 2, 465--467. \url{https://doi.org/10.2307/1426447}
+\bibitem{BHK} J. van den Berg, O. H\"aggstr\"om and J. Kahn, \emph{Some conditional correlation inequalities for percolation and related processes}, Random Structures Algorithms 29 (2006), no. 4, 417--435. \url{https://doi.org/10.1002/rsa.20102}
+\bibitem{BK} J. van den Berg and H. Kesten, \emph{Inequalities with applications to percolation and reliability}, J. Appl. Probab. 22 (1985), no. 3, 556--569. \url{https://doi.org/10.2307/3213860}
+\bibitem{CI} M. Campanino and D. Ioffe, \emph{Ornstein--Zernike theory for the Bernoulli bond percolation on $\mathbb Z^d$}, Ann. Probab. 30 (2002), no. 2, 652--682. \url{https://doi.org/10.1214/aop/1023481005}
+\bibitem{CIL} M. Campanino, D. Ioffe and O. Louidor, \emph{Finite connections for supercritical Bernoulli bond percolation in 2D}, Markov Process. Related Fields 16 (2010), no. 2, 225--266. arXiv:0910.1831
+\bibitem{CIV} M. Campanino, D. Ioffe and Y. Velenik, \emph{Fluctuation theory of connectivities for subcritical random cluster models}, Ann. Probab. 36 (2008), no. 4, 1287--1321. \url{https://doi.org/10.1214/07-AOP359}
+\bibitem{CdL} A. M. Campos and B. N. B. de Lima, \emph{The probability of connection between two vertices cannot be monotone with the distance for Bernoulli percolation on transitive graphs}, preprint, 2026. arXiv:2601.00291
+\bibitem{CCGKS} J. T. Chayes, L. Chayes, G. R. Grimmett, H. Kesten and R. H. Schonmann, \emph{The correlation length for the high-density phase of Bernoulli percolation}, Ann. Probab. 17 (1989), no. 4, 1277--1302. \url{https://doi.org/10.1214/aop/1176991155}
+\bibitem{CdLS} R. G. Couto, B. N. B. de Lima and R. Sanchis, \emph{Truncated connectivities in a highly supercritical anisotropic percolation model}, J. Stat. Phys. 153 (2013), no. 5, 739--750. \url{https://doi.org/10.1007/s10955-013-0864-z}
+\bibitem{DKKMO} H. Duminil-Copin, K. K. Kozlowski, D. Krachun, I. Manolescu and M. Oulamara, \emph{Rotational invariance in critical planar lattice models}, preprint, 2020. arXiv:2012.11672v2
+\bibitem{DCT} H. Duminil-Copin and V. Tassion, \emph{A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model}, Comm. Math. Phys. 343 (2016), no. 2, 725--745. \url{https://doi.org/10.1007/s00220-015-2480-z}
+\bibitem{FH} A. Fribergh and A. Hammond, \emph{Mass gap for finite connections in supercritical percolation}, preprint, 2026. arXiv:2611.31981
+\bibitem{GPZ} N. Gladkov, I. Pak and A. Zimin, \emph{The bunkbed conjecture is false}, Proc. Natl. Acad. Sci. USA 122 (2025), no. 24, e2420725122. \url{https://doi.org/10.1073/pnas.2420725122}
+\bibitem{Gri} G. Grimmett, \emph{Percolation}, 2nd ed., Grundlehren der mathematischen Wissenschaften 321, Springer, Berlin, 1999. \url{https://doi.org/10.1007/978-3-662-03981-6}
+\bibitem{HW} J. M. Hammersley and D. J. A. Welsh, \emph{First-passage percolation, subadditive processes, stochastic networks, and generalized renewal theory}, in: Bernoulli 1713, Bayes 1763, Laplace 1813, Springer, Berlin, 1965, 61--110. \url{https://doi.org/10.1007/978-3-642-99884-3_7}
+\bibitem{Har} T. E. Harris, \emph{A lower bound for the critical probability in a certain percolation process}, Proc. Cambridge Philos. Soc. 56 (1960), no. 1, 13--20. \url{https://doi.org/10.1017/S0305004100034241}
+\bibitem{HKN} T. Hutchcroft, A. Kent and P. Nizi\'c-Nikolac, \emph{The bunkbed conjecture holds in the $p\uparrow1$ limit}, Combin. Probab. Comput. 32 (2023), no. 3, 363--369. \url{https://doi.org/10.1017/S096354832200027X}
+\bibitem{Kes} H. Kesten, \emph{The critical probability of bond percolation on the square lattice equals $\frac12$}, Comm. Math. Phys. 74 (1980), no. 1, 41--59. \url{https://doi.org/10.1007/BF01197577}
+\bibitem{KR1} P. K\"onig and T. Richthammer, \emph{Monotonicity properties for Bernoulli percolation on layered graphs: a Markov chain approach}, Stochastic Process. Appl. 181 (2025), 104549. \url{https://doi.org/10.1016/j.spa.2024.104549}
+\bibitem{KR2} P. K\"onig and T. Richthammer, \emph{Monotonicity of Markov chain transition probabilities via quasi-stationarity: an application to Bernoulli percolation on $C_k\times\mathbb Z$}, preprint, 2022. arXiv:2207.13314
+\bibitem{dLPS} B. N. B. de Lima, A. Procacci and R. Sanchis, \emph{A remark on monotonicity in Bernoulli bond percolation}, J. Stat. Phys. 160 (2015), no. 5, 1244--1248. \url{https://doi.org/10.1007/s10955-015-1284-z}
+\bibitem{MMS} A. Messager and S. Miracle-Sol\'e, \emph{Correlation functions and boundary conditions in the Ising ferromagnet}, J. Stat. Phys. 17 (1977), no. 4, 245--262. \url{https://doi.org/10.1007/BF01040105}
+\bibitem{Shm} Y. Shmalo, \emph{Strict inequalities between connection probabilities of nearby vertices in planar bond percolation}, preprint, 2026. \url{https://github.com/yspennstate/planar-bond-percolation-connection-inequalities}
+
+\bibitem{BrainFramework}
+\emph{Brain framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+
+\bibitem{MathBrainRepo}
+\emph{Math research brain: the method, with worked examples}, 2026. \url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+preprint, 2026, Zenodo. \url{https://doi.org/10.5281/zenodo.24150837}
+
+\end{thebibliography}}
+
+\clearpage
+\section*{Notation}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}p{0.09\textwidth}p{0.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Defined at\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$p$, $q$ & probability that an edge is open; $q=1-p$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:pq]{p.~\pageref*{nt:pq}}}\\
+$\ZZ^2$ & square lattice with nearest neighbour edges & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:pq]{p.~\pageref*{nt:pq}}}\\
+$\PP$, $\PP_p$ & law of the percolation configuration & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:law]{p.~\pageref*{nt:law}}}\\
+$\EE$ & expectation & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:law]{p.~\pageref*{nt:law}}}\\
+$x\conn y$, $x\conn\infty$ & joined by an open path; the cluster of $x$ is infinite & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:conn]{p.~\pageref*{nt:conn}}}\\
+$e$ & the vertex $(1,0)$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:e]{p.~\pageref*{nt:e}}}\\
+$\theta$ & percolation probability & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:theta]{p.~\pageref*{nt:theta}}}\\
+$\tau_n$ & $\PP(0\conn ne)$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:tau]{p.~\pageref*{nt:tau}}}\\
+$T_n$ & the same with a finite cluster & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:tau]{p.~\pageref*{nt:tau}}}\\
+$n$ & distance along the axis & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:tau]{p.~\pageref*{nt:tau}}}\\
+$r$ & root in $(0,1)$ of $r+r^{-1}=q^{-1}-2$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:rK]{p.~\pageref*{nt:rK}}}\\
+$K$ & sum of the squared central binomial series & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:rK]{p.~\pageref*{nt:rK}}}\\
+$\theta_-$ & lower bound for $\theta$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:rK]{p.~\pageref*{nt:rK}}}\\
+$R_n(q)$ & bound for $H_{n+1}/H_n$ and $T_{n+1}/T_n$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:R]{p.~\pageref*{nt:R}}}\\
+$m$ & index of the points $(2m-1,0)$ and $(m,m)$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:m-rev]{p.~\pageref*{nt:m-rev}}}\\
+$L(p)$ & period of the multiples $m$ in the reversal & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:L]{p.~\pageref*{nt:L}}}\\
+$H_n$ & $\tau_n-\theta^2$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}\\
+$S^\infty$ & unbounded component of the complement of $S$ & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:Sinf]{p.~\pageref*{nt:Sinf}}}\\
+$\hat S$ & $S$ with its holes filled & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:Shat]{p.~\pageref*{nt:Shat}}}\\
+$\Gamma(S)$ & outer dual circuit of $S$ & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:Gamma]{p.~\pageref*{nt:Gamma}}}\\
+$b_n$ & the vertex $ne$ & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:CD]{p.~\pageref*{nt:CD}}}\\
+$C$, $D$ & clusters of $0$ and $b_n$ & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:CD]{p.~\pageref*{nt:CD}}}\\
+$E_n$ & $C=D$ is finite & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:EW]{p.~\pageref*{nt:EW}}}\\
+$W_n$ & two distinct finite clusters that are adjacent & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:EW]{p.~\pageref*{nt:EW}}}\\
+$J$ & edges between $C$ and $D$ & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:J]{p.~\pageref*{nt:J}}}\\
+$D$, $J$ & in $\Phi$: a finite set and a set of edges leaving it & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:DJ]{p.~\pageref*{nt:DJ}}}\\
+$\zeta$ & percolation configuration with parameter $p$ & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:zeta]{p.~\pageref*{nt:zeta}}}\\
+$\Phi(D,J)$ & probability of an escape from $D$ through $J$ & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:Phi]{p.~\pageref*{nt:Phi}}}\\
+$Q_n$ & the part of $H_n$ that comes from $W_n$ & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:Q]{p.~\pageref*{nt:Q}}}\\
+$F_z$ & the cluster of $z$ is finite & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}}\\
+$S$ & a finite set, value of the cluster $C$ & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:Sval]{p.~\pageref*{nt:Sval}}}\\
+$\omega^*$ & configuration with the edges at $S$ resampled & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:omegastar]{p.~\pageref*{nt:omegastar}}}\\
+$\cC_n$ & a closed circuit surrounds $0$ and $b_n$ & \mbox{\hyperref[sec:id]{\S\ref*{sec:id}}} & \mbox{\hyperref[nt:Cn]{p.~\pageref*{nt:Cn}}}\\
+$\cC_0$ & a closed circuit surrounds $0$ & \mbox{\hyperref[sec:circ]{\S\ref*{sec:circ}}} & \mbox{\hyperref[nt:C0]{p.~\pageref*{nt:C0}}}\\
+$m$ & the circuit of $\cC_m$ surrounds $0$ and $b_m$ & \mbox{\hyperref[sec:circ]{\S\ref*{sec:circ}}} & \mbox{\hyperref[nt:mc]{p.~\pageref*{nt:mc}}}\\
+$G(w)$ & weighted sum of walks from $0$ to $(w,0)$ & \mbox{\hyperref[sec:circ]{\S\ref*{sec:circ}}} & \mbox{\hyperref[nt:G]{p.~\pageref*{nt:G}}}\\
+$\kappa(\varphi)$ & decay rate of the Fourier transform of the walk sum & \mbox{\hyperref[sec:circ]{\S\ref*{sec:circ}}} & \mbox{\hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}}\\
+$\gamma$ & a closed circuit around $0$ and $b_m$ & \mbox{\hyperref[sec:circ]{\S\ref*{sec:circ}}} & \mbox{\hyperref[nt:gamma]{p.~\pageref*{nt:gamma}}}\\
+$\ell$ & $2n+4$ & \mbox{\hyperref[sec:exp]{\S\ref*{sec:exp}}} & \mbox{\hyperref[nt:ell]{p.~\pageref*{nt:ell}}}\\
+$|\partial S|$ & number of edges from $S$ to its complement & \mbox{\hyperref[sec:exp]{\S\ref*{sec:exp}}} & \mbox{\hyperref[nt:boundary]{p.~\pageref*{nt:boundary}}}\\
+$w$, $h$ & numbers of columns and rows that $S$ meets & \mbox{\hyperref[sec:exp]{\S\ref*{sec:exp}}} & \mbox{\hyperref[nt:wh]{p.~\pageref*{nt:wh}}}\\
+$S_0$ & the row $\{0,\dots,n\}\times\{0\}$ & \mbox{\hyperref[sec:exp]{\S\ref*{sec:exp}}} & \mbox{\hyperref[nt:S0]{p.~\pageref*{nt:S0}}}\\
+$N_n$ & number of sets with $2n+6$ boundary edges & \mbox{\hyperref[sec:exp]{\S\ref*{sec:exp}}} & \mbox{\hyperref[nt:N]{p.~\pageref*{nt:N}}}\\
+$A$ & $C\cup D$ & \mbox{\hyperref[sec:exp]{\S\ref*{sec:exp}}} & \mbox{\hyperref[nt:A]{p.~\pageref*{nt:A}}}\\
+$b$, $b'$ & $(n+1,0)$ and $(n,0)$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:bb]{p.~\pageref*{nt:bb}}}\\
+$\omega$, $\omega'$ & configuration and its contraction & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:omega]{p.~\pageref*{nt:omega}}}\\
+$C$, $D$ & from here on the clusters of $0$ and $b$ in $\omega$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:CDcol]{p.~\pageref*{nt:CDcol}}}\\
+$W^+$ & part of $W_{n+1}$ with $\Phi>0$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:Wplus]{p.~\pageref*{nt:Wplus}}}\\
+$\cK$ & closed components that contain $\Gamma(A)$ or $\Gamma(D)$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:cK]{p.~\pageref*{nt:cK}}}\\
+$c_j$ & number of edges of $\cK$ counted in column $j$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:cj]{p.~\pageref*{nt:cj}}}\\
+$\delta_j$, $B$ & excess in column $j$; total excess & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:delta]{p.~\pageref*{nt:delta}}}\\
+good $k$ & column with little excess at it and to its left & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:good]{p.~\pageref*{nt:good}}}\\
+$m$ & length of a window to the left of $k$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:good]{p.~\pageref*{nt:good}}}\\
+$h_1$, $h_2$ & heights of the two edges over column $k$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:hh]{p.~\pageref*{nt:hh}}}\\
+$S$ & vertices of $\hat A$ in column $k$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:Scol]{p.~\pageref*{nt:Scol}}}\\
+$f$ & an edge of $\Gamma(A)$ far to the left of column $k$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:fcone]{p.~\pageref*{nt:fcone}}}\\
+$m_1$, $m_2$, $d$ & widths of the two arcs through $f$; $d=m_1-j-1$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:m12]{p.~\pageref*{nt:m12}}}\\
+$\psi$ & map that removes column $k$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:psi]{p.~\pageref*{nt:psi}}}\\
+$\lambda$ & line to which the removed strip is glued & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:lambda]{p.~\pageref*{nt:lambda}}}\\
+$\cK'$ & image of $\cK$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:cKp]{p.~\pageref*{nt:cKp}}}\\
+$\beta$, $s_0$ & $0.24$; $\lceil\beta n/2\rceil$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:beta]{p.~\pageref*{nt:beta}}}\\
+$\ell$ & number of edges of a closed component or path & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:ellc]{p.~\pageref*{nt:ellc}}}\\
+$\cB_2$, $\cH$ & a long anchored component outside $\cK$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:B2]{p.~\pageref*{nt:B2}}}\\
+$C(x)$ & cluster of $x$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:Cx]{p.~\pageref*{nt:Cx}}}\\
+$\sigma'$, $\sigma$ & closed circuit of $\omega'$ and the matching one of $\omega$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}}\\
+$C'$, $D'$, $J'$ & clusters of $0$ and $b'$ in $\omega'$; edges between them & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:CDp]{p.~\pageref*{nt:CDp}}}\\
+$\cR$ & escape event to the left of the removed column & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:cR]{p.~\pageref*{nt:cR}}}\\
+$\pi$ & open path from $v$ to infinity & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:pi]{p.~\pageref*{nt:pi}}}\\
+$V_+$, $V_-$ & wedges above and below & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:V]{p.~\pageref*{nt:V}}}\\
+$\cR_+$, $\cR_-$ & the apex of a wedge is joined to infinity & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:cRpm]{p.~\pageref*{nt:cRpm}}}\\
+$F$ & cluster of the apex in the wedge, holes filled & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:Fwedge]{p.~\pageref*{nt:Fwedge}}}\\
+$\cG_k$ & $k$ is good and $\cB_2$ fails & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:Gk]{p.~\pageref*{nt:Gk}}}\\
+$\eta$ & $q^2/(1-\PP(\cC_n))$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:eta]{p.~\pageref*{nt:eta}}}\\
+$M(\omega')$ & number of closed components with a circuit around $0$, $b'$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:M]{p.~\pageref*{nt:M}}}\\
+$A'$ & $C'\cup D'$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:Ap]{p.~\pageref*{nt:Ap}}}\\
+$\cB_1$, $\cB$ & $|\cK|\ge(2+\beta)n$; the union $\cB_1\cup\cB_2$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:B1]{p.~\pageref*{nt:B1}}}\\
+$a_\ell$ & number of connected sets of $\ell$ edges through an edge & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:aell]{p.~\pageref*{nt:aell}}}\\
+$\rho$, $M_0$ & $\frac{27}4q$; $\lceil(2+\beta)n\rceil$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:rhoM]{p.~\pageref*{nt:rhoM}}}\\
+$I$ & columns $s_0\le k\le n+1-s_0$ & \mbox{\hyperref[sec:col]{\S\ref*{sec:col}}} & \mbox{\hyperref[nt:I]{p.~\pageref*{nt:I}}}\\
+$s$, $\xi_s$ & density below $\frac12$; inverse correlation length & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:xi]{p.~\pageref*{nt:xi}}}\\
+$v$, $e_2$ & $(1,1)$ and $(0,1)$ & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:v]{p.~\pageref*{nt:v}}}\\
+$H(z)$ & $\PP_p(0\conn z)-\theta^2$ & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:Hz]{p.~\pageref*{nt:Hz}}}\\
+$c_0$ & constant of the upper bound & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:c0]{p.~\pageref*{nt:c0}}}\\
+$L$ & scale of the chain of squares & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:Lambda]{p.~\pageref*{nt:Lambda}}}\\
+$\Lambda_\rho$, $\rho$ & the square $[-\rho,\rho]^2$ & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:Lambda]{p.~\pageref*{nt:Lambda}}}\\
+$x_i$, $y_i^\pm$ & centres of the three chains of squares & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:xy]{p.~\pageref*{nt:xy}}}\\
+$k$ & number of steps of a chain & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:xy]{p.~\pageref*{nt:xy}}}\\
+$U$, $U^\pm$ & unions of the squares & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:U]{p.~\pageref*{nt:U}}}\\
+$c(L)$ & constant of the lower bound & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:cL]{p.~\pageref*{nt:cL}}}\\
+$N$, $s(N)$, $m(N)$ & distance; $\PP_{1/2}(0\conn Ne)$; nearest integer to $N/\sqrt2$ & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:sN]{p.~\pageref*{nt:sN}}}\\
+$a$ & radius of the disc & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:a]{p.~\pageref*{nt:a}}}\\
+$C_1$, $c_1$ & constants of the annulus crossing bound & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:C1]{p.~\pageref*{nt:C1}}}\\
+$C_2$, $\alpha$ & constants in $s(N)\le C_2N^{-\alpha}$ & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:C2]{p.~\pageref*{nt:C2}}}\\
+$f(N)$, $N_i$ & $2m(N)-1$ and its iterates & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:fN]{p.~\pageref*{nt:fN}}}\\
+$\varepsilon$ & small constant in the iteration & \mbox{\hyperref[sec:rev]{\S\ref*{sec:rev}}} & \mbox{\hyperref[nt:fN]{p.~\pageref*{nt:fN}}}\\
+\end{longtable}
+\end{document}

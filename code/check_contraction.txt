@@ -1,0 +1,6 @@
+E                            1080
+E contracted                 938
+W                            1381
+W contracted, C crosses      269
+W contracted, D crosses      274
+no violation in 3000 random configurations

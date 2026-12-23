@@ -1,0 +1,14 @@
+largest n with R_n(q) < 1 (floating point, not rounded)
+  q = 0.1     n = 6             2 log(1/q)/(5q) = 9.21
+  q = 0.05    n = 20            2 log(1/q)/(5q) = 23.97
+  q = 0.02    n = 74            2 log(1/q)/(5q) = 78.24
+  q = 0.01    n = 180           2 log(1/q)/(5q) = 184.2
+  q = 0.001   n = 2757          2 log(1/q)/(5q) = 2763
+  q = 0.0001  n = 36834         2 log(1/q)/(5q) = 3.684e+04
+  q = 1e-05   n = 460509        2 log(1/q)/(5q) = 4.605e+05
+  q = 1e-06   n = 5526195       2 log(1/q)/(5q) = 5.526e+06
+  q = 1e-07   n = 64472372      2 log(1/q)/(5q) = 6.447e+07
+  q = 1e-08   n = 736827220     2 log(1/q)/(5q) = 7.368e+08
+log R_n at n = 10^6, q = 10^-8: -36.791361407409646
+exponent per step in the bound for the exceptional event: -0.14134815760742547
+log of 20 q^-6 exp(10^6 * rate): -141234.6377906882
