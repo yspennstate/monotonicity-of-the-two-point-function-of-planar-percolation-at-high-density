@@ -1,5 +1,7 @@
 # Monotonicity of the two-point function of planar percolation at high density
 
+Zenodo: [doi:10.5281/zenodo.25569151](https://doi.org/10.5281/zenodo.25569151) (all versions).
+
 Yitzchak Shmalo
 
 In Bernoulli bond percolation on the square lattice let tau_n be the probability that the origin is connected to
