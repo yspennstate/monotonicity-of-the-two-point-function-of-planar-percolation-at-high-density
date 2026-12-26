@@ -21,7 +21,7 @@ Monotonicity for every p and every n remains open.
 
 ## Contents
 
-- `paper.tex`, `paper.pdf`: the paper.
+- `paper.tex`, [`paper.pdf`](paper.pdf): the paper.
 - `code/check_identity.py`: exact test of the identity of Proposition 5 on small graphs.
 - `code/check_expansion.py`: the series for tau_1 and tau_2 and the count N_n. With argument 2 it also computes tau_2
   and tau_3, modulo q^11.
